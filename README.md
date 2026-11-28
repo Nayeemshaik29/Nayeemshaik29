@@ -32,7 +32,7 @@
 <br/>
 
 <div align="center">
-<img src="assets/id-badge-card.svg" width="100%" alt="ID badge for Shaik Nayeem Basha, backend engineer in Hyderabad, cleared with SC-200 and CEH, open to roles. Dashboard: 38 public repositories, 3 microservice platforms, 6 certifications, 6 services in SoftLaunch, plus latest builds and stack by layer."/>
+<img src="assets/id-badge-card.svg" width="100%" alt="ID badge for Shaik Nayeem Basha, backend engineer in Hyderabad, cleared with SC-200 and CEH, open to roles. Dashboard: 38 public repositories, 3 microservice platforms, 6 certifications, 11 services in SoftLaunch, plus latest builds and stack by layer."/>
 </div>
 
 <div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
@@ -68,7 +68,7 @@
 ## 🕸️ Spotlight: [SoftLaunch](https://github.com/Nayeemshaik29/softlaunch) 💘
 
 <div align="center">
-<a href="https://github.com/Nayeemshaik29/softlaunch"><img src="assets/card-softlaunch.svg" width="100%" alt="Spotlight: SoftLaunch, a cloud-native dating platform built as Spring Boot 4 microservices, in active development, 5 of 10 roadmap phases done. Stack: Java 25, Spring Boot 4.1, Spring Cloud, Kafka 4, PostgreSQL 17, Redis 7. Highlights: gateway security, race-safe matching, reliable events with idempotent consumers, retries and a dead-letter topic."/></a>
+<a href="https://github.com/Nayeemshaik29/softlaunch"><img src="assets/card-softlaunch.svg" width="100%" alt="Spotlight: SoftLaunch, a cloud-native dating platform: 11 Spring Boot 4 microservices with web, Android and iOS apps; swipe, match, chat, audio and video calls, UPI payments. Stack: Java 25, Spring Boot 4.1, Spring Cloud, Kafka 4, PostgreSQL 17, Redis 7. Highlights: gateway security, race-safe matching, reliable events with idempotent consumers, retries and a dead-letter topic."/></a>
 </div>
 
 <div align="center">
@@ -185,7 +185,7 @@ flowchart LR
 
 <img alt="GitHub contribution streak stats" height="165" src="https://streak-stats.demolab.com?user=Nayeemshaik29&hide_border=true&background=0d1117&ring=e63946&fire=3b82f6&currStreakNum=e6edf3&sideNums=e6edf3&currStreakLabel=e63946&sideLabels=3b82f6&dates=8b98b3" />
 
-<img alt="GitHub contribution activity graph" width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Nayeemshaik29&bg_color=0d1117&color=ffffff&line=e63946&point=3b82f6&area=true&area_color=1d4ed8&hide_border=true" />
+<img alt="GitHub contribution activity graph" width="100%" src="https://ghchart.rshah.org/e63946/Nayeemshaik29" />
 
 ### 🧠 LeetCode
 <img alt="LeetCode profile card with solved-problem heatmap" src="https://leetcard.jacoblin.cool/ShaikNayeemBasha?theme=dark&font=Fira%20Code&ext=heatmap" />
