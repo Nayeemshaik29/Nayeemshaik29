@@ -82,20 +82,35 @@
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#0d1117','primaryBorderColor':'#e63946','primaryTextColor':'#e6edf3','lineColor':'#3b82f6','secondaryColor':'#0d1117','tertiaryColor':'#0d1117','clusterBkg':'#0d1117'}}}%%
 flowchart LR
-    C["📱 Client"] -->|HTTP + JWT| GW["🚪 API Gateway<br/>JWT filter · X-User-Id"]
-    GW --> US["👤 User Service"]
-    GW --> MS["💞 Match Service"]
-    GW --> NS["🔔 Notification Service"]
-    REG["🧭 Eureka"] -.- GW
-    CFG["⚙️ Config Server"] -.- GW
+    C["📱 Web · Android · iOS"] -->|HTTPS + JWT| GW["🚪 API Gateway :8080<br/>JWT filter · X-User-Id · rate limit"]
+    GW --> US["👤 user :8081"]
+    GW --> MS["💞 match :8082"]
+    GW --> NS["🔔 notification :8083"]
+    GW --> DS["🧭 discovery :8084"]
+    GW --> CS["💬 chat :8085"]
+    GW --> VS["✅ verification :8086"]
+    GW --> SS["🛡️ safety :8087"]
+    GW --> AI["🤖 ai :8088"]
+    REG["Eureka"] -.- GW
+    CFG["Config Server"] -.- GW
     US --- UDB[("user_db")]
     MS --- MDB[("match_db")]
-    MS --- RD[("Redis<br/>swipe quotas")]
     NS --- NDB[("notification_db")]
+    VS --- VDB[("verification_db")]
+    AI --- ADB[("ai_db · pgvector")]
+    CS --- MON[("MongoDB<br/>chat_db · safety_db")]
+    SS --- MON
+    DS --- RD[("Redis")]
+    MS --- RD
+    DS -.->|gRPC| MS
     MS -.->|"OpenFeign + Resilience4j"| US
-    MS -->|match.created| K{{"Kafka (KRaft)"}}
+    MS -->|match.created · match.removed| K{{"Kafka (KRaft)"}}
+    US -->|outbox events| K
+    CS -->|message events| K
     K --> NS
-    K -.->|failures| DLT{{"DLT topics"}}
+    K --> AI
+    K --> SS
+    K --> CS
 ```
 
 ### ⚙️ Engineering Highlights
@@ -112,21 +127,26 @@ flowchart LR
 | 🗃️ **Data ownership** | **Database per service** (PostgreSQL 17) | Services stay independent and deploy separately |
 
 <details>
-<summary><b>🗺️ Roadmap: 5 of 10 phases done</b></summary>
+<summary><b>🗺️ Roadmap: 12 of 12 phases done</b></summary>
 <br/>
 
 | Phase | Scope | Status |
 |:--:|:--|:--:|
-| 1 | Eureka, Config Server, API Gateway | ✅ |
-| 2 | User Service: signup/login, BCrypt, JWT, rich profiles | ✅ |
+| 1 | Platform backbone: Eureka, Config Server, API Gateway | ✅ |
+| 2 | User Service: signup/login, BCrypt, JWT, validation, ProblemDetail | ✅ |
+| 2.5 | Rich profiles | ✅ |
 | 3 | Gateway security: JWT filter, header anti-spoofing | ✅ |
 | 4 | Match Service: swipes, matching, Redis quota, Feign + circuit breaker | ✅ |
 | 5 | Kafka events, Notification Service, idempotency, retries + DLT | ✅ |
-| 6 | Discovery: Redis GEO nearby feed + gRPC | 📋 |
-| 7 | Chat: WebSocket/STOMP, MongoDB, disappearing messages | 📋 |
-| 8 | Verification (18+ KYC mock) and safety (report/block) | 📋 |
-| 9 | Observability: Zipkin, Prometheus, Grafana | 📋 |
-| 10 | AI assistant: openers and scam detection (Ollama + pgvector) | 📋 |
+| 6 | Discovery: Redis GEO nearby feed, ranking | ✅ |
+| 7 | Chat: WebSocket/STOMP, MongoDB, disappearing messages, calls | ✅ |
+| 8 | Verification (KYC) and safety (report, block) | ✅ |
+| 9 | Observability: Prometheus, Grafana, Loki | ✅ |
+| 10 | AI assistant: openers, tips, scam detection (Ollama + pgvector) | ✅ |
+| 11 | Media storage, Dockerfiles, one-command startup | ✅ |
+| 12 | Next.js web app with Android and iOS shells (Capacitor), Razorpay payments | ✅ |
+
+Source: the status table in the [SoftLaunch README](https://github.com/Nayeemshaik29/softlaunch#project-status).
 
 </details>
 
@@ -156,10 +176,10 @@ flowchart LR
 | Repo | What's inside |
 |:--|:--|
 | 🗃️ [Database-Optimization](https://github.com/Nayeemshaik29/Database-Optimization) | 18 techniques (indexing, partitioning, sharding, replication) with diagrams |
-| 🧠 [Interview-DSA-Playbook](https://github.com/Nayeemshaik29/Interview-DSA-Playbook) | Pattern-based Java DSA prep with dry runs and complexity analysis |
+| 🧠 [Interview-DSA-Playbook](https://github.com/Nayeemshaik29/Interview-DSA-Playbook) | Pattern-based Java DSA: brute force, better and optimal, with complexity |
 | 🎨 [Design_Patterns](https://github.com/Nayeemshaik29/Design_Patterns) | Design patterns in Java using real-world scenarios |
 | 📨 [kafka-learning-spring-boot](https://github.com/Nayeemshaik29/kafka-learning-spring-boot) | Kafka producer and consumer exchanging location events |
-| 🧱 [object-oriented-programming](https://github.com/Nayeemshaik29/object-oriented-programming) | OOP guide from beginner to expert, interview-focused |
+| 🧱 [object-oriented-programming](https://github.com/Nayeemshaik29/object-oriented-programming) | OOP basics in Java: classes, objects and constructors on an e-commerce model |
 
 </details>
 
